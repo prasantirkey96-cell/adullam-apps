@@ -102,3 +102,5 @@ ol.steps{padding-left:22px}ol.steps li{margin:10px 0;color:var(--mute)}ol.steps 
 @media(max-width:520px){.stage,.ahero .stage{height:400px}.ph{width:150px}.ph.p2{width:180px;left:28%}.ph.p3{top:80px}nav a{padding:8px 9px;font-size:14px}}
 @media(hover:none){#agent{left:auto!important;top:auto!important;right:18px;bottom:18px;transform:none!important}#agent .bub{left:auto;right:58px;top:-4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#panel .ask{display:flex;gap:8px;margin-top:12px}#panel .ask input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
+#panel .ask input:focus{outline:2px solid var(--c1);outline-offset:1px}#panel .ask button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#050913;font-size:16px;cursor:pointer}
