@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1417 1417">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A36"/><stop offset="1" stop-color="#050913"/></linearGradient>
+<linearGradient id="st" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#6E8BFF"/><stop offset="1" stop-color="#B46CFF"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".52" r=".5"><stop offset="0" stop-color="#6E8BFF" stop-opacity=".4"/><stop offset="1" stop-color="#6E8BFF" stop-opacity="0"/></radialGradient></defs>
+<rect width="1417" height="1417" rx="320" fill="url(#bg)"/><rect x="10" y="10" width="1397" height="1397" rx="310" fill="none" stroke="url(#st)" stroke-opacity=".5" stroke-width="10"/>
+<circle cx="709" cy="780" r="560" fill="url(#gl)"/>
+<g transform="translate(709 720) scale(.95) translate(-709 -709)"><path fill="url(#st)" d="M219 1130 L709 285 L1199 1130 L1099 1130 L1016 987 L969 1068 L886 1068 L973 914 L935 848 L770 1133 L687 1133 L892 774 L862 721 L735 941 L652 941 L820 648 L709 458 L320 1130 Z"/></g></svg>
