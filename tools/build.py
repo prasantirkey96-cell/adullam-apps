@@ -1,7 +1,7 @@
 import json, html, os
 import pathlib; OUT = str(pathlib.Path(__file__).resolve().parent.parent)
 REPO = "https://github.com/prasantirkey96-cell/adullam-apps"
-def dl(tag, f): return f"{REPO}/releases/download/{tag}/{f}"
+def dl(tag, f): return f"../downloads/{f}"
 APPS = [
  dict(id="memberdesk", name="MemberDesk", accent="#0D6E5D", soft="#E8FFF5",
   tag_line="Gyms, coaches and class studios",
