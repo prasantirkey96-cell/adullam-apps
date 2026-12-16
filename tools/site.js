@@ -50,8 +50,8 @@ if (!touch) {
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const idle = ['Need help choosing an app? Click me.', 'Every app here works on any Android phone.', 'Tip: open an app to see its screens and features.', 'Money goes straight to your own UPI. No middleman.'];
-document.addEventListener('pointerover', e => { const el = e.target.closest('[data-say]'); if (el) say(el.dataset.say); });
-setTimeout(() => say(document.body.dataset.hello || 'Hi, I am the Adullam AI guide. Point at anything and I will explain it.', 5000), 1200);
+if (!touch) document.addEventListener('pointerover', e => { const el = e.target.closest('[data-say]'); if (el) say(el.dataset.say); });
+setTimeout(() => say(touch ? 'Hi! Tap me to ask about our apps.' : document.body.dataset.hello || 'Hi, I am the Adullam AI guide. Point at anything and I will explain it.', 5000), 1200);
 
 /* chat panel */
 const panel = document.createElement('div'); panel.id = 'panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Adullam assistant');
