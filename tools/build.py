@@ -5,7 +5,7 @@ OUT = str(T.parent)
 sys.path.insert(0, str(T))
 from apps_data import APPS, dl
 
-SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5}
+SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5, "cashdesk": 4}
 E = html.escape
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">'
 
@@ -13,7 +13,7 @@ def head(title, desc, depth="", hello=""):
     return f"""<!DOCTYPE html><html lang="en" data-root="{depth}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
+<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk, CashDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
 <meta name="description" content="{E(desc)}"><meta name="theme-color" content="#050913">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{depth}img/logo-512.png">
 <link rel="icon" href="{depth}img/favicon.png"><link rel="apple-touch-icon" href="{depth}img/apple-touch-icon.png">
@@ -37,16 +37,16 @@ def phones(imgs, center=False):
     cls = ["p1", "p2 center" if center else "p2", "p3"]
     return '<div class="stage">' + "".join(f'<div class="ph {c}"><img src="{src}" alt=""></div>' for c, src in zip(cls, imgs)) + "</div>"
 
-marq_items = ["UPI straight to your account", "WhatsApp reminders", "QR check-in", "Monthly budgets", "Beds and rent", "PDF receipts", "Excel reports", "Email-code sign in", "Made in India"]
+marq_items = ["UPI straight to your account", "WhatsApp reminders", "QR check-in", "Monthly budgets", "Beds and rent", "PDF receipts", "Excel reports", "Email-code sign in", "Note and coin counter", "Shift close", "Made in India"]
 marq = '<div class="marq" aria-hidden="true"><div>' + "".join(f"<span>{m}</span>" for m in marq_items * 2) + "</div></div>"
 
-idx = head("Adullam Apps · Simple apps for small businesses", "Download MemberDesk, PettyDesk and StayDesk: simple Android and web apps for gyms, offices, PGs and hostels in India.",
+idx = head("Adullam Apps · Simple apps for small businesses", "Download MemberDesk, PettyDesk, StayDesk and CashDesk: simple Android and web apps for gyms, offices, PGs, hostels and cash counters in India.",
            hello="Hi, I am the Adullam AI guide. Point at anything and I will explain it, or click me to chat.")
 idx += f"""<main><section class="wrap hero"><div>
 <span class="chip rv"><i></i>Made in India by Adullam</span>
 <h1 class="rv" data-d="100">Software that runs<br><span class="grad">the small business.</span></h1>
 <p class="lead rv" data-d="200">Gyms, offices, PGs and hostels. Each app does one job well, works on any Android phone, and sends money straight to your own UPI.</p>
-<div class="cta rv" data-d="300"><a class="btn" href="#apps" data-say="Scroll down to see all three apps.">Explore the apps</a><a class="btn ghost" href="#" data-open-ai data-say="I can suggest the right app for your business.">Ask the AI guide</a></div>
+<div class="cta rv" data-d="300"><a class="btn" href="#apps" data-say="Scroll down to see all our apps.">Explore the apps</a><a class="btn ghost" href="#" data-open-ai data-say="I can suggest the right app for your business.">Ask the AI guide</a></div>
 <div class="stats rv" data-d="400"><div><b>3</b><span>apps ready</span></div><div><b>Android</b><span>+ web versions</span></div><div><b>₹0</b><span>gateway fee on UPI</span></div></div>
 </div>{phones(["img/memberdesk/2.webp", "img/staydesk/1.webp", "img/pettydesk/1.webp"])}</section>
 {marq}
