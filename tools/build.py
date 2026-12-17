@@ -113,7 +113,7 @@ PRIV = {
  "cashdesk": ("CashDesk", [
   ("What the app stores", "Your counts, shift records, cashier names you type, bank deposit details you type (bank name and account label) and your settings. All of it is saved only on your phone, in the app's own storage."),
   ("What we receive", "Nothing. CashDesk has no account, no cloud and no ads. We do not collect analytics or crash reports, and we cannot see your counts."),
-  ("Microphone", "The microphone is used only when you tap the voice button to say counts. Speech is turned into text by your phone's own speech service (on most phones this is Google's speech service, under Google's privacy policy). CashDesk does not record or keep audio."),
+  ("Permissions", "From version 1.2 CashDesk asks for no special permissions: no microphone, camera, contacts or location."),
   ("Sharing", "A slip, report or pay-in slip leaves the phone only when you tap Share and pick an app such as WhatsApp. What happens next is up to that app."),
   ("App lock", "If you set a PIN, only a salted hash of it is stored. After several wrong tries the app makes you wait before trying again."),
   ("Backups", "Android cloud backup is turned off for CashDesk, so your data is not copied to Google Drive. If you uninstall the app or clear its data, your records are deleted for good."),
