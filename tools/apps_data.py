@@ -43,7 +43,7 @@ APPS = [
  dict(id="cashdesk", name="CashDesk", accent="#A61E58", soft="#E6F1FE",
   tag_line="Cash counter and shift close",
   summary="Count notes and coins in seconds, close each shift against what should be in the drawer, hand over to the next cashier and plan the bank deposit. No ads.",
-  version="1.2.0", apk_label="ver1.2", tag="cashdesk-v1.2.0", file="CashDesk-Setup-ver1.2.apk", size="20 MB",
+  version="1.2.1", apk_label="ver1.2.1", tag="cashdesk-v1.2.1", file="CashDesk-Setup-ver1.2.1.apk", size="20 MB",
   web=None, privacy="../privacy/cashdesk.html",
   status="Early access: Pro and Business free, data stays on the phone", android="Android 7.0 or newer, 64-bit phones",
   features=[("Note and coin counter","Every note and coin in its own colour. Tap, hold, or count in bundles of 100 or packets of 1,000. See notes, coins and the final total."),
