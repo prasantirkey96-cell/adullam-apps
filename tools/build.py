@@ -7,17 +7,17 @@ from apps_data import APPS, dl
 
 SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5, "cashdesk": 4}
 E = html.escape
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">'
+CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\' https://adullam-whatsapp-crm.onrender.com; base-uri \'self\'; form-action \'self\'; object-src \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin">'
 
 def head(title, desc, depth="", hello=""):
-    return f"""<!DOCTYPE html><html lang="en" data-root="{depth}"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html lang="en" data-root="{depth}"><head><meta charset="utf-8">{CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk, CashDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
 <meta name="description" content="{E(desc)}"><meta name="theme-color" content="#050913">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{depth}img/logo-512.png">
 <link rel="icon" href="{depth}img/favicon.png"><link rel="apple-touch-icon" href="{depth}img/apple-touch-icon.png">
-{FONTS}<link rel="stylesheet" href="{depth}style.css"></head>
+<link rel="stylesheet" href="{depth}style.css"></head>
 <body data-hello="{E(hello)}"><div class="sky"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><canvas id="stars"></canvas>
 <header class="top"><div class="wrap row"><a class="brand" href="{depth}index.html" data-say="Adullam India Pvt Ltd. We build simple apps for small businesses."><img src="{depth}img/logo-512.png" alt="">Adullam Apps</a>
 <nav><a href="{depth}index.html#apps">Apps</a><a href="{depth}install.html" data-say="A step-by-step guide to installing our Android apps.">Install</a><a href="#" data-open-ai data-say="Click to chat with me.">Ask AI</a><a href="#contact">Contact</a></nav></div></header>"""
@@ -107,3 +107,34 @@ open(f"{OUT}/install.html", "w").write(inst)
 for f in ("style.css", "site.js"):
     open(f"{OUT}/{f}", "w").write(open(f"{T}/{f}").read())
 print("built")
+
+# Privacy policies for apps whose data stays on the phone
+PRIV = {
+ "cashdesk": ("CashDesk", [
+  ("What the app stores", "Your counts, shift records, cashier names you type, bank deposit details you type (bank name and account label) and your settings. All of it is saved only on your phone, in the app's own storage."),
+  ("What we receive", "Nothing. CashDesk has no account, no cloud and no ads. We do not collect analytics or crash reports, and we cannot see your counts."),
+  ("Microphone", "The microphone is used only when you tap the voice button to say counts. Speech is turned into text by your phone's own speech service (on most phones this is Google's speech service, under Google's privacy policy). CashDesk does not record or keep audio."),
+  ("Sharing", "A slip, report or pay-in slip leaves the phone only when you tap Share and pick an app such as WhatsApp. What happens next is up to that app."),
+  ("App lock", "If you set a PIN, only a salted hash of it is stored. After several wrong tries the app makes you wait before trying again."),
+  ("Backups", "Android cloud backup is turned off for CashDesk, so your data is not copied to Google Drive. If you uninstall the app or clear its data, your records are deleted for good."),
+ ]),
+ "staydesk": ("StayDesk", [
+  ("What the app stores", "Your properties, rooms and beds, and the details you type about residents and tenants: names, phone numbers, guardian contacts, rent, deposits, payments, complaints, visitors, staff and leases. All of it is saved only on your phone, in the app's own storage."),
+  ("What we receive", "Nothing. This version has no account, no cloud and no ads. We do not collect analytics or crash reports, and we cannot see your data."),
+  ("Your residents' data", "You are responsible for the personal data you record about residents, tenants, guardians, visitors and staff. Record only what you need, tell them you keep it, and delete it when they leave and you no longer need it."),
+  ("Sharing", "Receipts, invoices, agreements and reports leave the phone only when you tap Share, WhatsApp or Call. WhatsApp messages are sent by your own WhatsApp, not by us."),
+  ("App lock", "Turn on App lock in More to ask for a PIN when the app opens. Only a salted hash of the PIN is stored."),
+  ("Backups", "Android cloud backup is turned off for StayDesk, so your data is not copied to Google Drive. Export to Excel regularly. If you uninstall the app or clear its data, your records are deleted for good."),
+ ]),
+}
+os.makedirs(f"{OUT}/privacy", exist_ok=True)
+for pid, (pname, secs) in PRIV.items():
+    body = "".join(f"<h2 style='font-size:22px;margin-top:28px'>{E(t)}</h2><p class='sub' style='margin:6px 0 0'>{E(d)}</p>" for t, d in secs)
+    p = head(f"{pname} privacy policy · Adullam Apps", f"How {pname} handles your data.", "../", hello=f"This is the {pname} privacy policy.")
+    p += f"""<main><section class="wrap" style="max-width:780px;padding-top:40px"><h1>{pname} privacy policy</h1>
+<p class="meta">Adullam India Pvt Ltd · Last updated 17 December 2026</p>{body}
+<h2 style='font-size:22px;margin-top:28px'>Children</h2><p class='sub' style='margin:6px 0 0'>{pname} is a business tool and is not meant for children.</p>
+<h2 style='font-size:22px;margin-top:28px'>Changes and contact</h2><p class='sub' style='margin:6px 0 0'>If a later version adds sign-in or cloud sync, this page will be updated before that version is released. Questions or requests: <a href="mailto:admin@adullamcorp.com">admin@adullamcorp.com</a>.</p>
+<p style="margin-top:28px"><a href="../apps/{pid}.html">← Back to {pname}</a></p></section></main>"""
+    p += foot("../")
+    open(f"{OUT}/privacy/{pid}.html", "w").write(p)
