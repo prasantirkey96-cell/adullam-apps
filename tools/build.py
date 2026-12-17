@@ -5,7 +5,7 @@ OUT = str(T.parent)
 sys.path.insert(0, str(T))
 from apps_data import APPS, dl
 
-SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5, "cashdesk": 4}
+SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5}
 E = html.escape
 CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\' https://adullam-whatsapp-crm.onrender.com; base-uri \'self\'; form-action \'self\'; object-src \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin">'
 
@@ -13,7 +13,7 @@ def head(title, desc, depth="", hello=""):
     return f"""<!DOCTYPE html><html lang="en" data-root="{depth}"><head><meta charset="utf-8">{CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk, CashDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
+<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
 <meta name="description" content="{E(desc)}"><meta name="theme-color" content="#050913">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{depth}img/logo-512.png">
 <link rel="icon" href="{depth}img/favicon.png"><link rel="apple-touch-icon" href="{depth}img/apple-touch-icon.png">
@@ -40,7 +40,7 @@ def phones(imgs, center=False):
 marq_items = ["UPI straight to your account", "WhatsApp reminders", "QR check-in", "Monthly budgets", "Beds and rent", "PDF receipts", "Excel reports", "Email-code sign in", "Note and coin counter", "Shift close", "Made in India"]
 marq = '<div class="marq" aria-hidden="true"><div>' + "".join(f"<span>{m}</span>" for m in marq_items * 2) + "</div></div>"
 
-idx = head("Adullam Apps · Simple apps for small businesses", "Download MemberDesk, PettyDesk, StayDesk and CashDesk: simple Android and web apps for gyms, offices, PGs, hostels and cash counters in India.",
+idx = head("Adullam Apps · Simple apps for small businesses", "Download MemberDesk, PettyDesk and StayDesk: simple Android and web apps for gyms, offices, PGs, hostels and cash counters in India.",
            hello="Hi, I am the Adullam AI guide. Point at anything and I will explain it, or click me to chat.")
 idx += f"""<main><section class="wrap hero"><div>
 <span class="chip rv"><i></i>Made in India by Adullam</span>
@@ -110,14 +110,6 @@ print("built")
 
 # Privacy policies for apps whose data stays on the phone
 PRIV = {
- "cashdesk": ("CashDesk", [
-  ("What the app stores", "Your counts, shift records, cashier names you type, bank deposit details you type (bank name and account label) and your settings. All of it is saved only on your phone, in the app's own storage."),
-  ("What we receive", "Nothing. CashDesk has no account, no cloud and no ads. We do not collect analytics or crash reports, and we cannot see your counts."),
-  ("Permissions", "From version 1.2 CashDesk asks for no special permissions: no microphone, camera, contacts or location."),
-  ("Sharing", "A slip, report or pay-in slip leaves the phone only when you tap Share and pick an app such as WhatsApp. What happens next is up to that app."),
-  ("App lock", "If you set a PIN, only a salted hash of it is stored. After several wrong tries the app makes you wait before trying again."),
-  ("Backups", "Android cloud backup is turned off for CashDesk, so your data is not copied to Google Drive. If you uninstall the app or clear its data, your records are deleted for good."),
- ]),
  "staydesk": ("StayDesk", [
   ("What the app stores", "Your properties, rooms and beds, and the details you type about residents and tenants: names, phone numbers, guardian contacts, rent, deposits, payments, complaints, visitors, staff and leases. All of it is saved only on your phone, in the app's own storage."),
   ("What we receive", "Nothing. This version has no account, no cloud and no ads. We do not collect analytics or crash reports, and we cannot see your data."),

@@ -1,4 +1,3 @@
-8b8bfda67e3d5a5bd03ac0a762e57d2167f512ec9841a011b88fe746f9892e21  CashDesk-Setup-ver1.2.1.apk
 fc0478b8e1d5fddead7d55431d22be0b2d00c425fed1a001eff32ffc446f4573  MemberDesk-Setup-ver1.5.apk
 6ad01dd06d75b9ea44b18d0a3703a4d63d4b9f253055a1d500bc5f222b5b46cc  PettyDesk-Setup-ver1.5.apk
 2b4b349c621138816211369751de4e66a51aa1f04e691deb8df01bc256960bf5  StayDesk-Setup-ver1.3.apk
