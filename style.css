@@ -162,6 +162,6 @@ h1{font-size:clamp(34px,10vw,44px)}.ctitle.big h1{font-size:36px}.ctitle.big .ic
 .plan.hot::before{content:"For accounting offices";position:absolute;top:-12px;left:22px;padding:3px 10px;border-radius:99px;background:var(--ac);color:#06101c;font-size:12px;font-weight:700}
 .plan h4{margin:0;font-size:20px}.plan .price{margin:6px 0 10px;font-size:22px;font-weight:700;color:var(--ac)}
 .plan p{color:var(--mute);margin:0 0 12px;font-size:15px}.plan ul{margin:0;padding-left:18px;color:var(--ink,#e8eefc);font-size:15px;line-height:1.7}
-/* four apps: 2 x 2 on laptops, 4 in a row on wide screens */
+/* four apps: always 2 x 2 on computers, so every card has room; version line sits at the bottom of each card */
 @media (min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1500px){.grid{grid-template-columns:repeat(4,1fr)}}
+.cbody{flex:1;display:flex;flex-direction:column}
