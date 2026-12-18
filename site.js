@@ -59,12 +59,13 @@ panel.innerHTML = `<button class="x" aria-label="Close">×</button><h4><img src=
 document.body.appendChild(panel);
 const msgs = panel.querySelector('.msgs'), qs = panel.querySelector('.qs');
 const A = {
-  pick: ['Which app is right for me?', 'What kind of business do you run?', [['Gym or classes', 'gym'], ['Office or shop', 'office'], ['PG, hostel or rentals', 'stay']]],
+  pick: ['Which app is right for me?', 'What kind of business do you run?', [['Gym or classes', 'gym'], ['Office or shop', 'office'], ['PG, hostel or rentals', 'stay'], ['GST for many clients', 'gst']]],
   gym: ['Gym or classes', `<b>MemberDesk</b> fits you: members, plans, session packs, dues, QR check-in and WhatsApp reminders. <a href="${root}apps/memberdesk.html">Open MemberDesk →</a>`],
   office: ['Office or shop', `<b>PettyDesk</b> fits you: a monthly team budget, split bills, approvals and UPI pay-backs. <a href="${root}apps/pettydesk.html">Open PettyDesk →</a>`],
   stay: ['PG, hostel or rentals', `<b>StayDesk</b> fits you: beds, rent, deposits, complaints and leases, with four modes. <a href="${root}apps/staydesk.html">Open StayDesk →</a>`],
+  gst: ['GST for many clients', `<b>GSTDesk</b> fits you: every client GSTIN in one place, filing type, LUT alerts, due dates and team roles, with two-step sign-in. <a href="${root}apps/gstdesk.html">Open GSTDesk →</a>`],
   install: ['How do I install?', `Tap <b>Download for Android</b>, allow your browser to install unknown apps, and tap <b>Install anyway</b> if Play Protect asks. <a href="${root}install.html">Full guide →</a>`],
-  data: ['Is my data safe?', 'MemberDesk and PettyDesk sign in with an email code and keep data in the cloud. StayDesk keeps data on your phone in this version. Payments go straight to your own UPI ID.'],
+  data: ['Is my data safe?', 'MemberDesk, PettyDesk and GSTDesk sign in with an email code and keep data in the cloud (GSTDesk also needs an authenticator code). StayDesk keeps data on your phone in this version. Payments go straight to your own UPI ID.'],
   human: ['Talk to a person', 'Write to us at <b>admin@adullamcorp.com</b> for a demo, pricing or a custom app. <a href="mailto:admin@adullamcorp.com">Send an email →</a>'],
 };
 const menu = [['Which app is right for me?', 'pick'], ['How do I install?', 'install'], ['Is my data safe?', 'data'], ['Talk to a person', 'human']];
@@ -74,15 +75,16 @@ const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const add = (h, me) => { const d = document.createElement('div'); d.className = 'm' + (me ? ' me' : ''); if (me) d.textContent = h; else d.innerHTML = h; msgs.appendChild(d); msgs.scrollTop = 1e6; return d; };
 const buttons = list => { qs.innerHTML = ''; list.forEach(([l, k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => ask(k); qs.appendChild(b); }); };
 const ask = k => { const a = A[k]; add(a[0], true); hist.push({role: 'user', content: a[0]}); ag.classList.add('think'); setTimeout(() => { ag.classList.remove('think'); add(a[1]); hist.push({role: 'assistant', content: a[1].replace(/<[^>]+>/g, '')}); buttons(a[2] || menu); }, reduce ? 0 : 450); };
-const links = t => { const out = []; for (const [n, id] of [['MemberDesk', 'memberdesk'], ['PettyDesk', 'pettydesk'], ['StayDesk', 'staydesk']]) if (t.includes(n)) out.push(`<a href="${root}apps/${id}.html">Open ${n} →</a>`); return out.length ? '<br>' + out.join(' · ') : ''; };
+const links = t => { const out = []; for (const [n, id] of [['MemberDesk', 'memberdesk'], ['PettyDesk', 'pettydesk'], ['StayDesk', 'staydesk'], ['GSTDesk', 'gstdesk']]) if (t.includes(n)) out.push(`<a href="${root}apps/${id}.html">Open ${n} →</a>`); return out.length ? '<br>' + out.join(' · ') : ''; };
 const offline = q => { const t = q.toLowerCase();
   if (/gym|fitness|yoga|dance|zumba|coach|trainer|class|studio|member/.test(t)) return A.gym[1];
   if (/office|petty|expense|budget|staff|shop|bill|vendor/.test(t)) return A.office[1];
   if (/pg|hostel|rent|tenant|room|bed|apartment|flat|landlord|co-?living/.test(t)) return A.stay[1];
+  if (/gst|gstin|tax|return|gstr|accountant|accounting|\bca\b|filing/.test(t)) return A.gst[1];
   if (/install|download|apk|play ?store|iphone|ios/.test(t)) return A.install[1];
   if (/price|cost|fee|charge|demo|call|contact|human|person/.test(t)) return A.human[1];
   if (/safe|data|secure|privacy|cloud/.test(t)) return A.data[1];
-  return 'I can help with MemberDesk (gyms and classes), PettyDesk (office petty cash) and StayDesk (PGs, hostels and rentals). Which kind of business do you run?'; };
+  return 'I can help with MemberDesk (gyms and classes), PettyDesk (office petty cash) and StayDesk (PGs, hostels and rentals) and GSTDesk (GST for offices with many GSTINs). Which kind of business do you run?'; };
 const wake = () => { if (woke) return; woke = true; fetch(API + '/healthz', {mode: 'no-cors'}).catch(() => {}); };
 const send = async q => {
   q = q.trim().slice(0, 500); if (!q || busy) return; busy = true;

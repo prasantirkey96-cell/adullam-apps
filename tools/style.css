@@ -155,3 +155,13 @@ h1{font-size:clamp(34px,10vw,44px)}.ctitle.big h1{font-size:36px}.ctitle.big .ic
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 #panel .ask{display:flex;gap:8px;margin-top:12px}#panel .ask input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
 #panel .ask input:focus{outline:2px solid var(--c1);outline-offset:1px}#panel .ask button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#050913;font-size:16px;cursor:pointer}
+/* plans (GSTDesk) */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.plan{position:relative;padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(14,22,44,.55)}
+.plan.hot{border-color:color-mix(in srgb,var(--ac) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 40%,transparent),0 20px 60px color-mix(in srgb,var(--ac) 18%,transparent)}
+.plan.hot::before{content:"For accounting offices";position:absolute;top:-12px;left:22px;padding:3px 10px;border-radius:99px;background:var(--ac);color:#06101c;font-size:12px;font-weight:700}
+.plan h4{margin:0;font-size:20px}.plan .price{margin:6px 0 10px;font-size:22px;font-weight:700;color:var(--ac)}
+.plan p{color:var(--mute);margin:0 0 12px;font-size:15px}.plan ul{margin:0;padding-left:18px;color:var(--ink,#e8eefc);font-size:15px;line-height:1.7}
+/* four apps: 2 x 2 on laptops, 4 in a row on wide screens */
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1500px){.grid{grid-template-columns:repeat(4,1fr)}}

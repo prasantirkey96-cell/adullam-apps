@@ -6,9 +6,10 @@ The official showcase and download site for apps by **Adullam India Pvt Ltd**: s
 
 | App | For | Version | Web app |
 |---|---|---|---|
-| **MemberDesk** | Gyms, personal trainers, yoga, dance and class studios: members, plans, session packs, dues, QR check-in, WhatsApp reminders | 1.4.0 | [member-desk.netlify.app](https://member-desk.netlify.app) |
-| **PettyDesk** | Office petty cash: monthly team budget, split bills, approvals, UPI pay-backs, PDF/Excel reports | 1.4.0 | [pettydesk.netlify.app](https://pettydesk.netlify.app) |
-| **StayDesk** | PGs, hostels, rentals and apartments: beds, rent, deposits, leases, bookings, complaints | 1.2.1 | Android only for now |
+| **MemberDesk** | Gyms, personal trainers, yoga, dance and class studios: members, plans, session packs, dues, QR check-in, WhatsApp reminders | 1.5.0 | [member-desk.netlify.app](https://member-desk.netlify.app) |
+| **PettyDesk** | Office petty cash: monthly team budget, split bills, approvals, UPI pay-backs, PDF/Excel reports | 1.5.0 | [pettydesk.netlify.app](https://pettydesk.netlify.app) |
+| **StayDesk** | PGs, hostels, rentals and apartments: beds, rent, deposits, leases, bookings, complaints | 1.3.0 | Android only for now |
+| **GSTDesk** | Accounting offices with many GSTINs: client GSTINs grouped by PAN, filing type, LUT alerts, due dates, team roles, two-step sign-in | 1.2.0 | [gstdesk.adullam.workers.dev](https://gstdesk.adullam.workers.dev) (web only for now) |
 
 ## What is in this repo
 - `index.html`, `apps/`, `install.html`: the site (plain HTML, CSS and JS, served by GitHub Pages from `main`).

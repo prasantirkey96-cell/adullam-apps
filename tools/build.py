@@ -5,7 +5,7 @@ OUT = str(T.parent)
 sys.path.insert(0, str(T))
 from apps_data import APPS, dl
 
-SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5}
+SHOTS = {"memberdesk": 5, "pettydesk": 4, "staydesk": 5, "gstdesk": 4}
 E = html.escape
 CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\' https://adullam-whatsapp-crm.onrender.com; base-uri \'self\'; form-action \'self\'; object-src \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin">'
 
@@ -13,7 +13,7 @@ def head(title, desc, depth="", hello=""):
     return f"""<!DOCTYPE html><html lang="en" data-root="{depth}"><head><meta charset="utf-8">{CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android apps (MemberDesk, PettyDesk, StayDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
+<meta name="claude:search" content="Adullam Apps: a dark, futuristic showcase and download site for small-business Android and web apps (MemberDesk, PettyDesk, StayDesk, GSTDesk) with animated phones, glowing cards and an AI guide orb that follows the mouse and explains what you point at.">
 <meta name="description" content="{E(desc)}"><meta name="theme-color" content="#050913">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{depth}img/logo-512.png">
 <link rel="icon" href="{depth}img/favicon.png"><link rel="apple-touch-icon" href="{depth}img/apple-touch-icon.png">
@@ -37,20 +37,20 @@ def phones(imgs, center=False):
     cls = ["p1", "p2 center" if center else "p2", "p3"]
     return '<div class="stage">' + "".join(f'<div class="ph {c}"><img src="{src}" alt=""></div>' for c, src in zip(cls, imgs)) + "</div>"
 
-marq_items = ["UPI straight to your account", "WhatsApp reminders", "QR check-in", "Monthly budgets", "Beds and rent", "PDF receipts", "Excel reports", "Email-code sign in", "Note and coin counter", "Shift close", "Made in India"]
+marq_items = ["GSTIN checks", "Two-step sign in", "UPI straight to your account", "WhatsApp reminders", "QR check-in", "Monthly budgets", "Beds and rent", "PDF receipts", "Excel reports", "Email-code sign in", "Note and coin counter", "Shift close", "Made in India"]
 marq = '<div class="marq" aria-hidden="true"><div>' + "".join(f"<span>{m}</span>" for m in marq_items * 2) + "</div></div>"
 
-idx = head("Adullam Apps · Simple apps for small businesses", "Download MemberDesk, PettyDesk and StayDesk: simple Android and web apps for gyms, offices, PGs, hostels and cash counters in India.",
+idx = head("Adullam Apps · Simple apps for small businesses", "MemberDesk, PettyDesk, StayDesk and GSTDesk: simple Android and web apps for gyms, offices, PGs, hostels and accounting offices in India.",
            hello="Hi, I am the Adullam AI guide. Point at anything and I will explain it, or click me to chat.")
 idx += f"""<main><section class="wrap hero"><div>
 <span class="chip rv"><i></i>Made in India by Adullam</span>
 <h1 class="rv" data-d="100">Software that runs<br><span class="grad">the small business.</span></h1>
-<p class="lead rv" data-d="200">Gyms, offices, PGs and hostels. Each app does one job well, works on any Android phone, and sends money straight to your own UPI.</p>
+<p class="lead rv" data-d="200">Gyms, offices, PGs, hostels and accounting offices. Each app does one job well, works on a phone or a computer, and keeps your money and data in your hands.</p>
 <div class="cta rv" data-d="300"><a class="btn" href="#apps" data-say="Scroll down to see all our apps.">Explore the apps</a><a class="btn ghost" href="#" data-open-ai data-say="I can suggest the right app for your business.">Ask the AI guide</a></div>
-<div class="stats rv" data-d="400"><div><b>3</b><span>apps ready</span></div><div><b>Android</b><span>+ web versions</span></div><div><b>₹0</b><span>gateway fee on UPI</span></div></div>
+<div class="stats rv" data-d="400"><div><b>4</b><span>apps ready</span></div><div><b>Android</b><span>+ web versions</span></div><div><b>₹0</b><span>gateway fee on UPI</span></div></div>
 </div>{phones(["img/memberdesk/2.webp", "img/staydesk/1.webp", "img/pettydesk/1.webp"])}</section>
 {marq}
-<section class="wrap" id="apps"><h2 class="rv">Pick your app</h2><p class="sub rv">Hover a card to look closer. Each one has screens, features and a direct Android download.</p>
+<section class="wrap" id="apps"><h2 class="rv">Pick your app</h2><p class="sub rv">Hover a card to look closer. Each one has screens, features and a direct download or web link.</p>
 <div class="grid">{''.join(card(a, i) for i, a in enumerate(APPS))}</div></section>
 <section class="wrap"><h2 class="rv">Up and running in minutes</h2><p class="sub rv">No setup calls, no hardware. Install, add your people, and start.</p>
 <div class="how"><div class="step rv" data-say="Every app has a page with a Download for Android button."><b>Download</b><p>Get the app from its page on this site.</p></div>
@@ -68,20 +68,44 @@ for a in APPS:
     feats = "".join(f"<div class='feat rv' data-d='{i*80}' data-say='{E(d)}'><h4>{E(t)}</h4><p>{E(d)}</p></div>" for i, (t, d) in enumerate(a["features"]))
     web = f'<a class="btn ghost" href="{a["web"]}" target="_blank" rel="noopener" data-say="Opens the web version in a new tab. Works on computers and iPhones too.">Open the web app</a>' if a["web"] else ""
     priv = f' · <a href="{a["privacy"]}">Privacy policy</a>' if a["privacy"] else ""
+    grad = f"background:linear-gradient(90deg,{a['accent']},var(--c2))"
+    if a["file"]:
+        main_btn = f'<a class="btn" style="{grad}" href="{dl(a["tag"], a["file"])}" data-say="Downloads {a["file"]} ({a["size"]}). Then open it to install.">Download for Android</a>'
+    else:
+        main_btn = f'<a class="btn" style="{grad}" href="{a["web"]}" target="_blank" rel="noopener" data-say="Opens {E(a["name"])} in a new tab. Sign in with your work email.">Open {E(a["name"])}</a>'
+        web = f'<a class="btn ghost" href="mailto:admin@adullamcorp.com?subject={E(a["name"])}%20demo" data-say="Write to us for a demo or a quote.">Ask for a demo</a>'
+    meta_size = f" · {a['size']}" if a["file"] else ""
+    extra = ""
+    if a.get("coming"):
+        extra += '<section class="wrap"><h2 class="rv">Coming next</h2><p class="sub rv">Built one step at a time and tested in our own office first.</p><div class="feats">' + "".join(
+            f"<div class='feat rv' data-d='{i*80}' data-say='{E(d)}'><h4>{E(t)}</h4><p>{E(d)}</p></div>" for i, (t, d) in enumerate(a["coming"])) + "</div></section>"
+    if a.get("plans"):
+        cards = "".join(
+            f"<div class='plan rv{' hot' if i == 1 else ''}' data-d='{i*100}' data-say='{E(t)}: {E(d)}'><h4>{E(t)}</h4><p class='price'>{E(pr)}</p><p>{E(d)}</p><ul>" + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul></div>"
+            for i, (t, pr, d, xs) in enumerate(a["plans"]))
+        extra += f'<section class="wrap" id="plans"><h2 class="rv">Plans</h2><p class="sub rv">Prices are shared on request while we finish the trial. <a href="mailto:admin@adullamcorp.com?subject={E(a["name"])}%20pricing">Ask for a quote →</a></p><div class="plans">{cards}</div></section>'
+    if a.get("services"):
+        extra += '<section class="wrap"><h2 class="rv">Services from our team</h2><p class="sub rv">Adullam India is a consulting firm. We can set GSTDesk up for you and help with the GST work itself.</p><div class="feats">' + "".join(
+            f"<div class='feat rv' data-d='{i*80}' data-say='{E(d)}'><h4>{E(t)}</h4><p>{E(d)}</p></div>" for i, (t, d) in enumerate(a["services"])) + "</div></section>"
+    install = """<section class="wrap install"><h2 class="rv">Install on Android</h2><ol class="steps rv">
+<li>Tap <b>Download for Android</b>. If Chrome asks, tap <b>Download anyway</b>.</li>
+<li>Open the file. Allow your browser or Files app to <b>install unknown apps</b> when asked.</li>
+<li>If Play Protect shows a warning, tap <b>More details</b>, then <b>Install anyway</b>. This appears for any app that is not from Google Play.</li></ol>
+<p class="rv"><a href="../install.html">Full install guide and file checks →</a></p></section>""" if a["file"] else """<section class="wrap install"><h2 class="rv">Start using it</h2><ol class="steps rv">
+<li>Open <b>""" + E(a["name"]) + """</b> on a computer or phone and sign in with your work email. We send a 6-digit code, no password.</li>
+<li>Set up two-step sign-in with Google Authenticator or Microsoft Authenticator. It protects your clients' tax data.</li>
+<li>Create your office, add your team, then add your client GSTINs one by one or paste them from Excel.</li>
+<li>On a phone, use your browser's <b>Add to Home Screen</b> or <b>Install app</b> to keep it like an app.</li></ol></section>"""
     p = head(f"{a['name']} · {a['tag_line']}", a["summary"], "../", hello=f"This is {a['name']}. Point at a feature and I will explain it.")
     p += f"""<main style="--ac:{a['accent']};--glow:color-mix(in srgb,{a['accent']} 40%,transparent)"><section class="wrap ahero"><div>
 <div class="ctitle big rv"><img class="icon" src="../img/{a['id']}/icon.png" alt=""><div><h1>{a['name']}</h1><p class="tl">{a['tag_line']}</p></div></div>
 <p class="lead rv" data-d="100" style="margin-top:20px">{a['summary']}</p>
-<div class="cta rv" data-d="200"><a class="btn" style="background:linear-gradient(90deg,{a['accent']},var(--c2))" href="{dl(a['tag'], a['file'])}" data-say="Downloads {a['file']} ({a['size']}). Then open it to install.">Download for Android</a>{web}</div>
-<p class="meta rv" data-d="300">Version {a['version']} · {a['size']} · {a['android']}<br>{a['status']}{priv}</p></div>
+<div class="cta rv" data-d="200">{main_btn}{web}</div>
+<p class="meta rv" data-d="300">Version {a['version']}{meta_size} · {a['android']}<br>{a['status']}{priv}</p></div>
 {phones([f"../img/{a['id']}/2.webp", f"../img/{a['id']}/1.webp", f"../img/{a['id']}/3.webp"], center=True)}</section>
 <section class="wrap"><h2 class="rv">Screens</h2><div class="strip rv">{shots}</div></section>
 <section class="wrap"><h2 class="rv">What it does</h2><div class="feats">{feats}</div><p class="who rv"><b>Made for:</b> {a['who']}</p></section>
-<section class="wrap install"><h2 class="rv">Install on Android</h2><ol class="steps rv">
-<li>Tap <b>Download for Android</b>. If Chrome asks, tap <b>Download anyway</b>.</li>
-<li>Open the file. Allow your browser or Files app to <b>install unknown apps</b> when asked.</li>
-<li>If Play Protect shows a warning, tap <b>More details</b>, then <b>Install anyway</b>. This appears for any app that is not from Google Play.</li></ol>
-<p class="rv"><a href="../install.html">Full install guide and file checks →</a></p></section></main>"""
+{extra}{install}</main>"""
     p += foot("../")
     open(f"{OUT}/apps/{a['id']}.html", "w").write(p)
 
